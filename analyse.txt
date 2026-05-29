@@ -1,0 +1,40 @@
+/**
+ * ============================================================================
+ * ANALYSE CRITIQUE 
+ * ============================================================================
+ * * 1. Pourquoi Express est plus simple que le module HTTP natif ? 
+ * ----------------------------------------------------------------------------
+ * Avec le module HTTP natif de Node.js, la gestion des routes complexes nécessite 
+ * d'analyser manuellement les chaînes de caractères de l'URL ou d'utiliser des 
+ * expressions régulières (regex) pour extraire les paramètres de route (comme l'ID). 
+ * De plus, la récupération des données envoyées par le client demande de gérer 
+ * manuellement des flux de données ("streams") et des tampons ("buffers").
+ * * Express simplifie radicalement tout cela en fournissant :
+ * - Une syntaxe de routage claire et intuitive (app.get, app.post, etc.).
+ * - Une extraction automatique des paramètres de route et de requête.
+ * - Des méthodes intégrées comme res.json() pour envoyer des réponses standardisées 
+ * au format JSON sans configuration complexe. 
+ * * 2. Quelle est la différence entre req.params et req.query ? 
+ * ----------------------------------------------------------------------------
+ * - req.params (Paramètres de route) : Ils font partie intégrante du chemin de 
+ * l'URL. Ils sont définis par deux-points (:) dans la déclaration de la route Express. 
+ * On les utilise pour identifier une ressource spécifique de manière unique.
+ * Exemple : Dans la route /transactions/:id, si l'URL est /transactions/5, 
+ * req.params.id contiendra la valeur "5".
+ * * - req.query (Paramètres de requête / Query String) : Ils sont facultatifs et 
+ * apparaissent à la fin de l'URL après un point d'interrogation (?). Ils sont 
+ * généralement utilisés pour filtrer, trier ou paginer des résultats. 
+ * Exemple : Dans l'URL /transactions?type=income, req.query.type contiendra
+ * la valeur "income". 
+ * * 3. Pourquoi utilise-t-on express.json() ?
+ * ----------------------------------------------------------------------------
+ * Par défaut, le framework Express ne sait pas lire ou interpréter le corps (body) 
+ * d'une requête contenant des données au format JSON. Les données arrivent sous 
+ * forme de flux textuel brut.
+ * * express.json() est un middleware (un composant intermédiaire). Il intercepte 
+ * automatiquement les requêtes entrantes qui possèdent un en-tête de type JSON, 
+ * analyse leur contenu, le traduit (parse), et l'injecte directement dans l'objet 
+ * req.body sous forme d'un objet JavaScript classique. Sans cette ligne de code, 
+ * l'accès à req.body renverrait la valeur "undefined".
+ * * ============================================================================
+ */
